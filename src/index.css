@@ -15,10 +15,16 @@ body {
   background-color: rgba(10, 139, 10, 0.877);
   text-align: center;
 }
-.navbar {
-  background-color: rgb(253, 249, 249);
-  width: 220px;
-  min-height: 650px;
+@media (max-width: 768px) {
+  .navbar {
+    width: 100%;
+    min-height: auto;
+  }
+  .col-sm-2, .col-sm-10 {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+  }
 }
 .login-card {
   max-width: 400px;
