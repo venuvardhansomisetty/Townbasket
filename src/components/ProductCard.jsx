@@ -11,30 +11,42 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <div className="col-sm-4 mb-4">
-      <div className="card" style={{ backgroundColor: "blanchedalmond" }}>
-        <img src={product.image} width="100%" height="250px" alt={product.name} />
-        <h4 className="card-title text-center">{product.name}</h4>
-        <div style={{ textAlign: "center" }}>
-          Price
-          <input type="text" readOnly value={`₹ ${product.price}`} style={{ textAlign: "center" }} />
-          {" "}/{product.unit}
-          <br /><br />
-          <input
-            type="number"
-            min="1"
-            max="10"
-            value={qty}
-            onChange={(e) => setQty(Number(e.target.value))}
-            style={{ textAlign: "center" }}
-          />
-          {" "}{product.unit}
-          <br /><br />
-
+    <div className="col-12 col-sm-6 col-lg-4 mb-4">
+      <div className="card h-100" style={{ backgroundColor: "blanchedalmond" }}>
+        <img
+          src={product.image}
+          className="card-img-top product-card-img"
+          alt={product.name}
+        />
+        <div className="card-body d-flex flex-column text-center">
+          <h4 className="card-title">{product.name}</h4>
+          <div className="mb-2 d-flex justify-content-center align-items-center gap-2 flex-wrap">
+            <span>Price</span>
+            <input
+              type="text"
+              readOnly
+              value={`₹ ${product.price}`}
+              className="price-input"
+              aria-label={`${product.name} price`}
+            />
+            <span>/{product.unit}</span>
+          </div>
+          <div className="mb-3 d-flex justify-content-center align-items-center gap-2 flex-wrap">
+            <input
+              type="number"
+              min="1"
+              max="10"
+              value={qty}
+              onChange={(e) => setQty(Number(e.target.value))}
+              className="qty-input"
+              aria-label={`${product.name} quantity`}
+            />
+            <span>{product.unit}</span>
+          </div>
           <button
             type="button"
-            className="btn btn-block"
-            style={{ backgroundColor: "green", color: "white" ,textAlign:"center"}}
+            className="btn w-100 mt-auto"
+            style={{ backgroundColor: "green", color: "white" }}
             onClick={handleAdd}
           >
             ADD

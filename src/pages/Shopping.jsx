@@ -12,25 +12,27 @@ const tiles = [
 export default function Shopping() {
   return (
     <>
-      <img src="images/home1.jpeg" width="100%" height="400px" alt="TownBasket" />
-      <marquee direction="left" scrollAmount="8" style={{ color: "green", background: "white" }}>
-        <b>100% fresh and quality items with best offers</b>
-      </marquee>
-      <br /><br />
-      <div className="container row">
+      <img src="/images/home1.jpeg" className="hero-banner" alt="TownBasket" />
+      <div className="marquee-bar">
+        <marquee direction="left" scrollAmount="8">
+          <b>100% fresh and quality items with best offers</b>
+        </marquee>
+      </div>
+      <div className="row g-3 mt-2">
         {tiles.map((tile) => (
-          <div className="col-sm-4 mb-4" key={tile.slug}>
-            <div className="card">
-              <img src={tile.image} width="100%" height="250px" alt={tile.title} />
-              <h4 className="card-title text-center">{tile.title}</h4>
-              <Link
-                to={`/category/${tile.slug}`}
-                className="btn btn-block"
-                style={{ backgroundColor: "green", color: "white" }}
-              >
-                Check
-              </Link>
-
+          <div className="col-12 col-sm-6 col-lg-4" key={tile.slug}>
+            <div className="card h-100">
+              <img src={tile.image} className="card-img-top category-card-img" alt={tile.title} />
+              <div className="card-body d-flex flex-column text-center">
+                <h4 className="card-title">{tile.title}</h4>
+                <Link
+                  to={`/category/${tile.slug}`}
+                  className="btn w-100 mt-auto"
+                  style={{ backgroundColor: "green", color: "white" }}
+                >
+                  Check
+                </Link>
+              </div>
             </div>
           </div>
         ))}

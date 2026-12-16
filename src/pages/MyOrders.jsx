@@ -5,16 +5,15 @@ export default function MyOrders() {
 
   return (
     <>
-      <h1 style={{ color: "white", backgroundColor: "green", textAlign: "center", width: "100%" }}>
+      <h1 className="page-title mb-3">
         My Orders
       </h1>
-      <br />
       {orders.length === 0 ? (
         <div className="alert alert-info text-center">You haven't placed any orders yet.</div>
       ) : (
         orders.map((order) => (
           <div className="card mb-4 border-success" key={order.id}>
-            <div className="card-header bg-success text-white d-flex justify-content-between align-items-center">
+            <div className="card-header bg-success text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
               <span><strong>Order ID:</strong> {order.id}</span>
               <span><strong>Date:</strong> {order.date}</span>
             </div>
@@ -26,7 +25,7 @@ export default function MyOrders() {
                 ))}
               </ul>
               <hr />
-              <div className="d-flex justify-content-between align-items-center flex-wrap">
+              <div className="d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <button className="btn btn-sm btn-outline-danger" onClick={() => removeOrder(order.id)}>
                   Cancel / Delete Order
                 </button>
